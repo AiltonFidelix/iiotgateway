@@ -43,10 +43,10 @@ def install_gtest():
 
     print("---> Installing Google Test")
 
+    GTEST_PATH = f"{TMP_PATH}/googletest"
+
     if os.path.exists(GTEST_PATH):
         shutil.rmtree(GTEST_PATH)
-
-    GTEST_PATH = f"{TMP_PATH}/googletest"
 
     try:
         run(["git", "clone", "--branch", GTEST_BRANCH, GTEST_REPOSITORY], TMP_PATH)
@@ -187,7 +187,6 @@ def verify_tools():
         "perl",
         "cpio",
         "patch",
-        "go",
         "bc",
     ]
 
