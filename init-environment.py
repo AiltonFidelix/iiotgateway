@@ -28,15 +28,17 @@ def run(cmd, cwd=None):
 
 def install_gtest():
     GMOCK_HEADER = "/usr/local/include/gmock/gmock.h"
-    GMOCK_LIB = "/usr/local/lib64/libgmock.a"
+    GMOCK_LIB = "/usr/local/lib/libgmock.a"
+    GMOCK_LIB64 = "/usr/local/lib64/libgmock.a"
     GTEST_HEADER = "/usr/local/include/gtest/gtest.h"
-    GTEST_LIB = "/usr/local/lib64/libgtest_main.a"
+    GTEST_LIB = "/usr/local/lib/libgtest_main.a"
+    GTEST_LIB64 = "/usr/local/lib64/libgtest_main.a"
 
     if (
         os.path.exists(GMOCK_HEADER)
-        and os.path.exists(GMOCK_LIB)
+        and (os.path.exists(GMOCK_LIB) or os.path.exists(GMOCK_LIB64))
         and os.path.exists(GTEST_HEADER)
-        and os.path.exists(GTEST_LIB)
+        and (os.path.exists(GTEST_LIB) or os.path.exists(GTEST_LIB64))
     ):
         print("---> Google Test is already installed")
         return
@@ -60,15 +62,17 @@ def install_gtest():
 def install_paho_mqtt():
 
     PAHO_C_HEADER = "/usr/local/include/MQTTAsync.h"
-    PAHO_C_LIB = "/usr/local/lib64/libpaho-mqtt3a.so"
+    PAHO_C_LIB = "/usr/local/lib/libpaho-mqtt3a.so"
+    PAHO_C_LIB64 = "/usr/local/lib64/libpaho-mqtt3a.so"
     PAHO_CPP_HEADER = "/usr/local/include/mqtt/async_client.h"
-    PAHO_CPP_LIB = "/usr/local/lib64/libpaho-mqttpp3.so"
+    PAHO_CPP_LIB = "/usr/local/lib/libpaho-mqttpp3.so"
+    PAHO_CPP_LIB64 = "/usr/local/lib64/libpaho-mqttpp3.so"
 
     if (
         os.path.exists(PAHO_C_HEADER)
-        and os.path.exists(PAHO_C_LIB)
+        and (os.path.exists(PAHO_C_LIB) or os.path.exists(PAHO_C_LIB64))
         and os.path.exists(PAHO_CPP_HEADER)
-        and os.path.exists(PAHO_CPP_LIB)
+        and (os.path.exists(PAHO_CPP_LIB) or os.path.exists(PAHO_CPP_LIB64))
     ):
         print("---> Paho MQTT CPP is already installed")
         return
