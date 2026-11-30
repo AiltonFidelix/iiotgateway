@@ -1,10 +1,14 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"log"
 	"net/http"
+	"os/signal"
+	"syscall"
+	"time"
 
 	"manager/internal/config"
 	"manager/internal/handler"
@@ -30,6 +34,21 @@ func enableCORS(next http.Handler) http.Handler {
 	})
 }
 
+func runMigrations(db *sql.DB) error {
+
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+
+	migrateCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+
+	if err := repository.RunMigrations(migrateCtx, db); err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func main() {
 	db, err := sql.Open(config.DB_TYPE, config.DB_NAME)
 
@@ -39,7 +58,16 @@ func main() {
 
 	defer db.Close()
 
+	err = runMigrations(db)
+
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	mux := http.NewServeMux()
+
+	statusHandler := handler.NewStatusHandler()
+	statusHandler.RegisterRoutes(mux)
 
 	userRepository := repository.NewUserRepository(db)
 	loginService := service.NewLoginService(userRepository)
@@ -47,13 +75,12 @@ func main() {
 	loginHandler.RegisterRoutes(mux)
 
 	protocolRepository := repository.NewProtocolRepository(db)
-	managerHandler := handler.NewManagerHandler()
-	managerHandler.SetProtocolRepository(protocolRepository)
-
-	managerHandler.RegisterRoutes(mux)
+	protocolService := service.NewProtocolService(protocolRepository)
+	protocolHandler := handler.NewProtocolHandler(protocolService)
+	protocolHandler.RegisterRoutes(mux)
 
 	portStr := fmt.Sprintf(":%d", config.SERVER_PORT)
 
-	log.Printf("Starting manager version %v on port %v\n", config.VERSION, portStr)
+	log.Printf("Starting igt-manager version %v on port %v\n", config.VERSION, portStr)
 	log.Fatal(http.ListenAndServe(portStr, enableCORS(mux)))
 }

@@ -1,4 +1,4 @@
-package routes
+package handler
 
 import (
 	"context"
@@ -9,7 +9,18 @@ import (
 	"time"
 )
 
-func GetStatus(w http.ResponseWriter, req *http.Request, controller domain.SystemController) {
+type StatusHandler struct {
+}
+
+func NewStatusHandler() *StatusHandler {
+	return &StatusHandler{}
+}
+
+func (h *StatusHandler) RegisterRoutes(mux *http.ServeMux) {
+	mux.HandleFunc("GET /iiotgateway/status", h.getStatus)
+}
+
+func (h *StatusHandler) getStatus(w http.ResponseWriter, req *http.Request) {
 
 	// TODO Remove comment
 	// if controller == nil {

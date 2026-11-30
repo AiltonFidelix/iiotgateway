@@ -2,6 +2,7 @@ package domain
 
 import (
 	"context"
+	"database/sql"
 	"time"
 )
 
@@ -18,8 +19,8 @@ type HistoryModel struct {
 
 type ProtocolModel struct {
 	ID       int
-	Type     string
-	Settings string
+	Type     string `json:"protocol"`
+	Settings string `json:"settings"`
 	Created  time.Time
 	Updated  time.Time
 }
@@ -27,8 +28,8 @@ type ProtocolModel struct {
 type SettingsModel struct {
 	ID            int
 	Active        bool
-	CloudProtocol string
-	EdgeProtocol  string
+	CloudProtocol string `json:"cloud"`
+	EdgeProtocol  string `json:"edge"`
 	Created       time.Time
 	Updated       time.Time
 }
@@ -48,7 +49,7 @@ type HistoryRepository interface {
 type ProtocolRepository interface {
 	GetProtocol(ctx context.Context, protocolType string) (*ProtocolModel, error)
 	InsertProtocol(ctx context.Context, protocol *ProtocolModel) error
-	UpdateProtocol(ctx context.Context, protocol *ProtocolModel) error
+	UpdateProtocol(ctx context.Context, protocol *ProtocolModel) (sql.Result, error)
 }
 
 type SettingsRepository interface {

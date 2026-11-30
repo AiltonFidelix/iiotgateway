@@ -51,11 +51,11 @@ func (r *ProtocolSQLiteRepository) InsertProtocol(ctx context.Context, protocol 
 	return err
 }
 
-func (r *ProtocolSQLiteRepository) UpdateProtocol(ctx context.Context, protocol *domain.ProtocolModel) error {
+func (r *ProtocolSQLiteRepository) UpdateProtocol(ctx context.Context, protocol *domain.ProtocolModel) (sql.Result, error) {
 
 	currentTime := time.Now().Format("2006-01-02 15:04:05")
 
-	_, err := r.db.ExecContext(ctx, queryUpdateProtocol, protocol.Settings, currentTime, protocol.Type)
+	result, err := r.db.ExecContext(ctx, queryUpdateProtocol, protocol.Settings, currentTime, protocol.Type)
 
-	return err
+	return result, err
 }
