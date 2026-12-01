@@ -2,8 +2,8 @@ package service
 
 import (
 	"context"
+	"igt-manager/internal/domain"
 	"log"
-	"manager/internal/domain"
 )
 
 type ProtocolService struct {

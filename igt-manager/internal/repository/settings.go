@@ -3,7 +3,7 @@ package repository
 import (
 	"context"
 	"database/sql"
-	"manager/internal/domain"
+	"igt-manager/internal/domain"
 )
 
 type SettingsSQLiteRepository struct {

@@ -3,8 +3,8 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"igt-manager/internal/domain"
 	"log"
-	"manager/internal/domain"
 	"net/http"
 	"time"
 )

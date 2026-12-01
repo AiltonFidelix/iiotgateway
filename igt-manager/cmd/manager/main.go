@@ -10,10 +10,10 @@ import (
 	"syscall"
 	"time"
 
-	"manager/internal/config"
-	"manager/internal/handler"
-	"manager/internal/repository"
-	"manager/internal/service"
+	"igt-manager/internal/config"
+	"igt-manager/internal/handler"
+	"igt-manager/internal/repository"
+	"igt-manager/internal/service"
 
 	_ "modernc.org/sqlite"
 )

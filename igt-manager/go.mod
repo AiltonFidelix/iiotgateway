@@ -1,4 +1,4 @@
-module manager
+module igt-manager
 
 go 1.26
 

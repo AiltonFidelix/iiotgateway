@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"manager/internal/domain"
+	"igt-manager/internal/domain"
 	"time"
 )
 

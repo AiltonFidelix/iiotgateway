@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 	"errors"
-	"manager/internal/domain"
+	"igt-manager/internal/domain"
 	"testing"
 )
 
