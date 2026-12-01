@@ -18,9 +18,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version-file: igt-manager/go.mod
 
       - name: Run tests
-        run: | 
-          cd igt-manager
-          go test -v -race ./...
+        working-directory: ./igt-manager
+        run: go test -v -race ./...
