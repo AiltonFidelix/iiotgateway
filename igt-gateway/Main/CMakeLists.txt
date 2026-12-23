@@ -1,4 +1,4 @@
-set(EXECUTABLE_NAME gateway)
+set(EXECUTABLE_NAME igt-gateway)
 set(SOURCES main.cpp)
 set(QT_COMPONENTS Core)
 set(LIBRARIES Application Device)
