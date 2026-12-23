@@ -1,4 +1,4 @@
-# Manager
+# igt-manager
 
 Manager application from the IIoTGateway platform.
 
@@ -31,14 +31,12 @@ go run cmd/manager/main.go
 Build:
 
 ```sh
-go build -o manager cmd/manager/main.go
+go build -o igt-manager cmd/manager/main.go
 ```
 
 ## TODO
 
 - Implement routes
-- Implement repositories
 - Implement system controller
-- Add db migration
 - Add unit tests
 - Add a unix socket server to provide information for the gateway
