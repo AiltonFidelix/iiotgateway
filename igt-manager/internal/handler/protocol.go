@@ -26,8 +26,7 @@ func (h *ProtocolHandler) RegisterRoutes(mux *http.ServeMux) {
 
 func (h *ProtocolHandler) getProtocol(w http.ResponseWriter, req *http.Request) {
 
-	ctx := req.Context()
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(req.Context(), 5*time.Second)
 
 	defer cancel()
 

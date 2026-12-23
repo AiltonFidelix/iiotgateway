@@ -34,9 +34,7 @@ func (h *LoginHandler) postLogin(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	ctx := req.Context()
-
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(req.Context(), 5*time.Second)
 
 	defer cancel()
 
