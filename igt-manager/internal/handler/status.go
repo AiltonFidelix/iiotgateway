@@ -4,16 +4,18 @@ import (
 	"context"
 	"encoding/json"
 	"igt-manager/internal/domain"
+	"igt-manager/internal/service"
 	"log"
 	"net/http"
 	"time"
 )
 
 type StatusHandler struct {
+	gatewayService *service.GatewayService
 }
 
-func NewStatusHandler() *StatusHandler {
-	return &StatusHandler{}
+func NewStatusHandler(gatewayService *service.GatewayService) *StatusHandler {
+	return &StatusHandler{gatewayService: gatewayService}
 }
 
 func (h *StatusHandler) RegisterRoutes(mux *http.ServeMux) {
@@ -22,16 +24,7 @@ func (h *StatusHandler) RegisterRoutes(mux *http.ServeMux) {
 
 func (h *StatusHandler) getStatus(w http.ResponseWriter, req *http.Request) {
 
-	// TODO Remove comment
-	// if controller == nil {
-	// 	log.Println("Get status failed, controller not valid!")
-	// 	http.Error(w, INTERNAL_ERROR_MESSAGE, http.StatusInternalServerError)
-	// 	return
-	// }
-
-	ctx := req.Context()
-
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(req.Context(), 5*time.Second)
 
 	defer cancel()
 
@@ -40,9 +33,17 @@ func (h *StatusHandler) getStatus(w http.ResponseWriter, req *http.Request) {
 		Message: "Stopped", // Running
 	}
 
-	// TODO Read gateway status using the controller
+	isRunning, err := h.gatewayService.IsRunning(ctx)
 
-	err := json.NewEncoder(w).Encode(respData)
+	if isRunning {
+		respData.Message = "Running"
+	} else if !isRunning && err != nil {
+		log.Println(STATUS_FAILED_MESSAGE, err)
+		respData.Status = "error"
+		respData.Message = err.Error()
+	}
+
+	err = json.NewEncoder(w).Encode(respData)
 
 	if err != nil {
 		log.Println(STATUS_FAILED_MESSAGE, err)
