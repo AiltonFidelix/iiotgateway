@@ -6,6 +6,10 @@ import (
 	"time"
 )
 
+type CommandRequest struct {
+	Command string `json:"command"`
+}
+
 type ResponseModel struct {
 	Status  string `json:"status"`
 	Message string `json:"message"`
