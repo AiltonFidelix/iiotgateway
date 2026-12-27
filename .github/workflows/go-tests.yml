@@ -21,5 +21,7 @@ jobs:
           go-version-file: igt-manager/go.mod
 
       - name: Run tests
+        env:
+          CGO_ENABLED: 1
         working-directory: ./igt-manager
-        run: pkgs=$(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' ./...) [ -n "$pkgs" ] && go test -v -race $pkgs
+        run: pkgs=$(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' ./...) if [ -n "$pkgs" ]; then go test -v -race $pkgs fi
