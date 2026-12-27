@@ -22,4 +22,4 @@ jobs:
 
       - name: Run tests
         working-directory: ./igt-manager
-        run: go test -v -race ./...
+        run: pkgs=$(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' ./...) [ -n "$pkgs" ] && go test -v -race $pkgs
