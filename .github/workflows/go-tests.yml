@@ -24,4 +24,8 @@ jobs:
         env:
           CGO_ENABLED: 1
         working-directory: ./igt-manager
-        run: pkgs=$(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' ./...) if [ -n "$pkgs" ]; then go test -v -race $pkgs fi
+        run: |
+          pkgs=$(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' ./...)
+          if [ -n "$pkgs" ]; then
+            go test -v -race $pkgs
+          fi
