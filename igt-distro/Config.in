@@ -1,1 +1,1 @@
-source "$BR2_EXTERNAL_IIOTGATEWAY_PATH/package/manager/Config.in"
+source "$BR2_EXTERNAL_IIOTGATEWAY_PATH/package/igt-manager/Config.in"
