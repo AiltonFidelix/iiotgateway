@@ -14,6 +14,7 @@ import (
 	"igt-manager/internal/handler"
 	"igt-manager/internal/repository"
 	"igt-manager/internal/service"
+	"igt-manager/internal/sysctrl"
 
 	_ "modernc.org/sqlite"
 )
@@ -66,8 +67,14 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	statusHandler := handler.NewStatusHandler()
+	sysctrl := &sysctrl.SysCtrl{}
+	gatewayService := service.NewGatewayService()
+
+	statusHandler := handler.NewStatusHandler(gatewayService)
 	statusHandler.RegisterRoutes(mux)
+
+	commandHandler := handler.NewCommandHandler(gatewayService, sysctrl)
+	commandHandler.RegisterRoutes(mux)
 
 	userRepository := repository.NewUserRepository(db)
 	loginService := service.NewLoginService(userRepository)
