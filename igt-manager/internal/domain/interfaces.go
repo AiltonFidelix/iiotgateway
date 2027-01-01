@@ -32,8 +32,8 @@ type ProtocolModel struct {
 type SettingsModel struct {
 	ID            int
 	Active        bool
-	CloudProtocol string `json:"cloud"`
-	EdgeProtocol  string `json:"edge"`
+	CloudProtocol ProtocolModel `json:"cloud"`
+	EdgeProtocol  ProtocolModel `json:"edge"`
 	Created       time.Time
 	Updated       time.Time
 }

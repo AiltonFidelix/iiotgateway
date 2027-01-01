@@ -85,13 +85,7 @@ func (h *ProtocolHandler) postProtocol(w http.ResponseWriter, req *http.Request)
 		Message: "Protocols successfully saved!",
 	}
 
-	var cloudProtocol domain.ProtocolModel
-	var edgeProtocol domain.ProtocolModel
-
-	_ = json.Unmarshal([]byte(settingsRequest.CloudProtocol), &cloudProtocol)
-	_ = json.Unmarshal([]byte(settingsRequest.EdgeProtocol), &edgeProtocol)
-
-	err = h.protocolService.SaveProtocols(ctx, &cloudProtocol, &edgeProtocol)
+	err = h.protocolService.SaveProtocols(ctx, &settingsRequest.CloudProtocol, &settingsRequest.EdgeProtocol)
 
 	if err != nil {
 		respData.Status = "error"
