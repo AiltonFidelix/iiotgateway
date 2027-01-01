@@ -210,11 +210,11 @@ Page {
             let settings = {
                 cloud: {
                     protocol: "MQTT",
-                    settings: mqttSettings.getSettings()
+                    settings: JSON.stringify(mqttSettings.getSettings())
                 },
                 edge: {
                     protocol: "MODBUS_RTU",
-                    settings: modbusRTUSettings.getSettings()
+                    settings: JSON.stringify(modbusRTUSettings.getSettings())
                 }
             };
 
