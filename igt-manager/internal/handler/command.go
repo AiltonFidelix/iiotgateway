@@ -17,8 +17,8 @@ type CommandHandler struct {
 	sysctrl        *sysctrl.SysCtrl
 }
 
-func NewCommandHandler(gatewayService *service.GatewayService) *CommandHandler {
-	return &CommandHandler{gatewayService: gatewayService}
+func NewCommandHandler(gatewayService *service.GatewayService, sysctrl *sysctrl.SysCtrl) *CommandHandler {
+	return &CommandHandler{gatewayService: gatewayService, sysctrl: sysctrl}
 }
 
 func (h *CommandHandler) RegisterRoutes(mux *http.ServeMux) {
@@ -50,7 +50,7 @@ func (h *CommandHandler) postCommand(w http.ResponseWriter, req *http.Request) {
 	case "start":
 		if err := h.gatewayService.Start(ctx); err != nil {
 			respData.Status = "error"
-			respData.Message = "Failure to start the gateway!"
+			respData.Message = "Failed to start the gateway!"
 			log.Printf("%v %v\n", COMMAND_FAILED_MESSAGE, err)
 		} else {
 			respData.Message = "Gateway started successfully!"
@@ -58,7 +58,7 @@ func (h *CommandHandler) postCommand(w http.ResponseWriter, req *http.Request) {
 	case "stop":
 		if err := h.gatewayService.Stop(ctx); err != nil {
 			respData.Status = "error"
-			respData.Message = "Failure to stop the gateway!"
+			respData.Message = "Failed to stop the gateway!"
 			log.Printf("%v %v\n", COMMAND_FAILED_MESSAGE, err)
 		} else {
 			respData.Message = "Gateway stopped successfully!"
@@ -66,7 +66,7 @@ func (h *CommandHandler) postCommand(w http.ResponseWriter, req *http.Request) {
 	case "restart":
 		if err := h.gatewayService.Restart(ctx); err != nil {
 			respData.Status = "error"
-			respData.Message = "Failure to restart the gateway!"
+			respData.Message = "Failed to restart the gateway!"
 			log.Printf("%v %v\n", COMMAND_FAILED_MESSAGE, err)
 		} else {
 			respData.Message = "Gateway restarted successfully!"
@@ -74,7 +74,7 @@ func (h *CommandHandler) postCommand(w http.ResponseWriter, req *http.Request) {
 	case "reboot":
 		if err := h.sysctrl.Reboot(); err != nil {
 			respData.Status = "error"
-			respData.Message = "Failure to reboot the gateway!"
+			respData.Message = "Failed to reboot the gateway!"
 			log.Printf("%v %v\n", COMMAND_FAILED_MESSAGE, err)
 		} else {
 			respData.Message = "Gateway will reboot in 3 seconds!"
